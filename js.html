@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript — Interactivity & DOM</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+</head>
+<body>
+  <header class="bg-light border-bottom">
+    <nav class="navbar navbar-expand-lg navbar-light site-wrapper">
+      <a class="navbar-brand fw-bold" href="index.html">ePortfolio</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="navbar-menu" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+          <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+          <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+          <li class="nav-item"><a class="nav-link" href="js.html">JavaScript</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <div class="site-wrapper bg-light py-3 border-bottom" style="background: #f4f0ea !important;">
+    <h1 class="mb-2">JavaScript — DOM Manipulation &amp; Events</h1>
+    <p class="lead">Four interactive demos: dark mode toggle, form validation, a mini calculator, and a dynamic todo list.</p>
+  </div>
+
+  <main class="site-wrapper grid-2">
+    <section class="card">
+      <h2>🌓 Dark Mode</h2>
+      <button id="toggle-theme-btn" class="btn btn-outline-secondary">Switch theme</button>
+      <p class="small text-muted mt-3">Toggles the <code>.dark</code> class on the <code>&lt;body&gt;</code>.</p>
+    </section>
+
+    <section class="card">
+      <h2>✅ Form Validation</h2>
+      <form id="signup-form" class="form-group" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="signup-email">Email address</label>
+          <input id="signup-email" class="form-control" type="email" required aria-label="Email">
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="signup-password">Password (min 6 chars)</label>
+          <input id="signup-password" class="form-control" type="password" required minlength="6" aria-label="Password">
+        </div>
+        <button type="submit" class="btn" style="background: var(--color-primary); color: white; border: none;">Register</button>
+        <div id="validation-errors" class="small mt-2" role="alert" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>🧮 Mini Calculator</h2>
+      <div class="calculator-group d-flex flex-wrap gap-2 mb-3">
+        <input id="calc-operand-a" class="form-control" type="number" placeholder="Number A" style="flex: 1 1 80px;" aria-label="First number">
+        <select id="calc-operator" class="form-select" style="flex: 0 0 60px;" aria-label="Operation">
+          <option value="+">+</option>
+          <option value="-">-</option>
+          <option value="*">*</option>
+          <option value="/">/</option>
+        </select>
+        <input id="calc-operand-b" class="form-control" type="number" placeholder="Number B" style="flex: 1 1 80px;" aria-label="Second number">
+        <button id="calc-submit-btn" class="btn" style="background: var(--color-accent); color: #1e2b33; border: none; flex: 0 0 50px;">=</button>
+      </div>
+      <output id="calc-result" class="badge bg-dark p-2" aria-live="polite">Waiting for input</output>
+    </section>
+
+    <section class="card">
+      <h2>📋 Todo List (DOM)</h2>
+      <div class="input-group mb-3">
+        <input id="todo-input" class="form-control" placeholder="Write a task..." aria-label="New todo item">
+        <button id="add-todo-btn" class="btn" style="background: var(--color-primary); color: white; border: none;">Add</button>
+      </div>
+      <ul id="todo-list" class="list-group list-group-flush"></ul>
+    </section>
+  </main>
+
+  <footer class="site-wrapper small text-muted">© 2026 Prashant Sapkota · Full Stack ePortfolio</footer>
+
+  <script>
+    console.log('✨ Portfolio JS booted successfully.');
+
+    document.addEventListener('DOMContentLoaded', function() {
+
+      // --- Dark Mode ---
+      const themeToggle = document.getElementById('toggle-theme-btn');
+      themeToggle.addEventListener('click', function() {
+        document.body.classList.toggle('dark');
+        const isDark = document.body.classList.contains('dark');
+        themeToggle.setAttribute('aria-pressed', isDark);
+        themeToggle.textContent = isDark ? '☀️ Light mode' : '🌙 Dark mode';
+      });
+
+      // --- Form Validation ---
+      const signupForm = document.getElementById('signup-form');
+      const email = document.getElementById('signup-email');
+      const password = document.getElementById('signup-password');
+      const errorsBox = document.getElementById('validation-errors');
+
+      signupForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        let errors = [];
+
+        if (!email.value || !email.checkValidity()) {
+          errors.push('Valid email is required.');
+        }
+        if (!password.value || password.value.length < 6) {
+          errors.push('Password must be at least 6 characters.');
+        }
+
+        if (errors.length > 0) {
+          errorsBox.textContent = '⚠️ ' + errors.join(' ');
+          errorsBox.style.color = '#b33c3c';
+        } else {
+          errorsBox.textContent = '🎉 Account created (demo only)';
+          errorsBox.style.color = '#2a9d8f';
+          signupForm.reset();
+        }
+      });
+
+      // --- Mini Calculator ---
+      const calcBtn = document.getElementById('calc-submit-btn');
+      const a = document.getElementById('calc-operand-a');
+      const op = document.getElementById('calc-operator');
+      const b = document.getElementById('calc-operand-b');
+      const result = document.getElementById('calc-result');
+
+      calcBtn.addEventListener('click', function() {
+        const valA = parseFloat(a.value);
+        const valB = parseFloat(b.value);
+        const operator = op.value;
+        let res = '?';
+
+        if (!isNaN(valA) && !isNaN(valB)) {
+          switch(operator) {
+            case '+': res = valA + valB; break;
+            case '-': res = valA - valB; break;
+            case '*': res = valA * valB; break;
+            case '/': res = (valB !== 0) ? (valA / valB) : '∞'; break;
+          }
+        }
+        result.textContent = res;
+      });
+
+      // --- Todo List ---
+      const todoInput = document.getElementById('todo-input');
+      const addBtn = document.getElementById('add-todo-btn');
+      const todoList = document.getElementById('todo-list');
+
+      addBtn.addEventListener('click', addTodo);
+      todoInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') addTodo();
+        if (e.key === 'Escape') { todoInput.value = ''; todoInput.blur(); }
+      });
+
+      function addTodo() {
+        const text = todoInput.value.trim();
+        if (!text) return;
+
+        const li = document.createElement('li');
+        li.className = 'list-group-item d-flex justify-content-between align-items-center';
+        li.setAttribute('role', 'button');
+        li.setAttribute('aria-label', 'Remove task: ' + text);
+        li.tabIndex = 0;
+
+        const span = document.createElement('span');
+        span.textContent = text;
+        li.appendChild(span);
+
+        const del = document.createElement('button');
+        del.className = 'btn btn-sm btn-outline-danger';
+        del.textContent = '✕';
+        del.setAttribute('aria-label', 'Delete: ' + text);
+
+        function remove() { li.remove(); }
+
+        del.addEventListener('click', remove);
+        li.addEventListener('click', remove);
+        li.addEventListener('keypress', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); remove(); }
+        });
+
+        li.appendChild(del);
+        todoList.appendChild(li);
+        todoInput.value = '';
+        todoInput.focus();
+      }
+
+    });
+  </script>
+</body>
+</html>

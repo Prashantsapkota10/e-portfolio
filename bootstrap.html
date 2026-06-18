@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap — Components & Grid</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <style>
+    .page-nav {
+      border-radius: 40px;
+      margin: 30px auto;
+      max-width: 560px;
+      background-color: #264653;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px 32px;
+      border: 1px solid #3a5a6b;
+    }
+    .page-nav a {
+      color: #e9c46a;
+      font-size: 1.05rem;
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-block;
+    }
+    .page-nav a:hover {
+      color: #f4d98c;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="bg-light border-bottom">
+    <nav class="navbar navbar-expand-lg navbar-light site-wrapper">
+      <a class="navbar-brand fw-bold" href="index.html">ePortfolio</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="navbar-menu" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+          <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+          <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+          <li class="nav-item"><a class="nav-link" href="js.html">JavaScript</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <div class="site-wrapper bg-light py-3 border-bottom" style="background: #f4f0ea !important;">
+    <h1 class="mb-2">Bootstrap: Components &amp; Grid System</h1>
+    <p class="lead">A look at Bootstrap's responsive 12‑column grid, cards, modals, forms, and carousels – all mobile‑first.</p>
+  </div>
+
+  <nav class="page-nav text-center" aria-label="Page sections">
+    <a href="#grid">Grid</a>
+    <a href="#cards">Cards</a>
+    <a href="#modal">Modal</a>
+    <a href="#form">Form</a>
+    <a href="#carousel">Carousel</a>
+  </nav>
+
+  <main class="site-wrapper py-4">
+    <section id="grid" class="mb-5">
+      <h2 class="h3 mb-4">Responsive Grid Demo</h2>
+      <p class="text-muted mb-3">Three equal columns on desktop (<code>col-md-4</code>), full width on mobile (<code>col-12</code>).</p>
+      <div class="row g-3">
+        <div class="col-12 col-md-4"><div class="card p-3 text-center"><p class="small text-muted">col-12 → col-md-4</p></div></div>
+        <div class="col-12 col-md-4"><div class="card p-3 text-center"><p class="small text-muted">col-12 → col-md-4</p></div></div>
+        <div class="col-12 col-md-4"><div class="card p-3 text-center"><p class="small text-muted">col-12 → col-md-4</p></div></div>
+      </div>
+    </section>
+
+    <section id="cards" class="mb-5">
+      <h2 class="h3 mb-4">Card Components</h2>
+      <p class="text-muted mb-3">Bootstrap cards are flexible content containers. Here they are laid out in a responsive grid.</p>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="card h-100">
+            <img src="https://dummyimage.com/600x300/adb5bd/343a40&text=Feature+A" class="card-img-top" alt="Feature A">
+            <div class="card-body">
+              <h3 class="card-title h5">Feature A</h3>
+              <p class="card-text">Built with Bootstrap utility classes.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100">
+            <img src="https://dummyimage.com/600x300/b6d4fe/343a40&text=Feature+B" class="card-img-top" alt="Feature B">
+            <div class="card-body">
+              <h3 class="card-title h5">Feature B</h3>
+              <p class="card-text">Consistent spacing and typography.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100">
+            <img src="https://dummyimage.com/600x300/ced4da/343a40&text=Feature+C" class="card-img-top" alt="Feature C">
+            <div class="card-body">
+              <h3 class="card-title h5">Feature C</h3>
+              <p class="card-text">Fully responsive out of the box.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="modal" class="mb-5">
+      <h2 class="h3 mb-4">Modal Dialog</h2>
+      <p class="text-muted mb-3">A clean overlay dialog – click the button to open it.</p>
+      <button class="btn" style="background: var(--color-primary); color: white; border: none;" data-bs-toggle="modal" data-bs-target="#demo-modal" aria-label="Open modal">Launch modal</button>
+      <div class="modal fade" id="demo-modal" tabindex="-1" aria-labelledby="demo-modal-title" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3 class="modal-title h5" id="demo-modal-title">👋 Welcome</h3>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">This modal is a native Bootstrap component – perfect for alerts, forms, or additional info.</div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="form" class="mb-5">
+      <h2 class="h3 mb-4">Bootstrap Form Layout</h2>
+      <p class="text-muted mb-3">Using Bootstrap's grid classes inside forms for clean, responsive alignment.</p>
+      <form class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="form-name">Full name</label>
+          <input class="form-control" id="form-name" type="text" required aria-label="Your name">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="form-email">Email</label>
+          <input class="form-control" id="form-email" type="email" required aria-label="Your email">
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn" style="background: var(--color-primary); color: white; border: none;">Submit</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="carousel" class="mb-5">
+      <h2 class="h3 mb-4">Image Carousel</h2>
+      <p class="text-muted mb-3">A slideshow component that cycles through images.</p>
+      <div id="demo-carousel" class="carousel slide" data-bs-ride="carousel" role="region" aria-label="Bootstrap carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="https://dummyimage.com/1200x400/212529/ffffff&text=Demo+1" class="d-block w-100" alt="First slide">
+          </div>
+          <div class="carousel-item">
+            <img src="https://dummyimage.com/1200x400/343a40/ffffff&text=Demo+2" class="d-block w-100" alt="Second slide">
+          </div>
+          <div class="carousel-item">
+            <img src="https://dummyimage.com/1200x400/495057/ffffff&text=Demo+3" class="d-block w-100" alt="Third slide">
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#demo-carousel" data-bs-slide="prev" aria-label="Previous">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#demo-carousel" data-bs-slide="next" aria-label="Next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-wrapper small text-muted">© 2026 Prashant Sapkota · Full Stack ePortfolio</footer>
+</body>
+</html>
